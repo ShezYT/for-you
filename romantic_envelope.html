@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+  }
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+  }
+  .heart::before {
+    top: -10px;
+    left: 0;
+  }
+  .heart::after {
+    left: -10px;
+    top: 0;
+  }
+  @keyframes float {
+    0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+  }
+
+  /* Envelope */
+  .envelope {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    background: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    z-index: 2;
+    transition: transform 0.3s ease;
+  }
+  .envelope:hover {
+    transform: scale(1.05);
+  }
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 75px solid #ffcccc;
+    transform-origin: top;
+    transition: transform 1s ease;
+  }
+  .letter {
+    display: none;
+    text-align: center;
+    max-width: 80%;
+    color: #fff;
+  }
+  .letter img {
+    width: 250px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  .text {
+    font-size: 1.2em;
+    white-space: pre-wrap;
+    border-right: 2px solid rgba(255,255,255,0.75);
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+  <div class="envelope" id="envelope">
+    <div class="flap" id="flap"></div>
+  </div>
+
+  <div class="letter" id="letter">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKC" id="photo">
+    <div class="text" id="message"></div>
+  </div>
+
+  <script>
+    // Create floating hearts
+    for (let i = 0; i < 15; i++) {
+      let heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+      heart.style.background = `hsl(${Math.random()*30+350}, 80%, 60%)`;
+      document.body.appendChild(heart);
+    }
+
+    const envelope = document.getElementById('envelope');
+    const flap = document.getElementById('flap');
+    const letter = document.getElementById('letter');
+    const photo = document.getElementById('photo');
+    const messageEl = document.getElementById('message');
+
+    const message = "I have been feeling really impatient to ask if you would want to be my girlfriend, I'm still going to ask you on the date but my patience is soo thin, and I thought that instead of just asking you over text, that it would be different if I coded this instead for you.";
+
+    envelope.addEventListener('click', () => {
+      flap.style.transform = 'rotateX(-180deg)';
+      setTimeout(() => {
+        envelope.style.display = 'none';
+        letter.style.display = 'block';
+        setTimeout(() => {
+          photo.style.opacity = 1;
+          typeWriter(message);
+        }, 500);
+      }, 1000);
+    });
+
+    function typeWriter(text) {
+      let i = 0;
+      function typing() {
+        if (i < text.length) {
+          messageEl.textContent += text.charAt(i);
+          i++;
+          setTimeout(typing, 50);
+        }
+      }
+      typing();
+    }
+  </script>
+</body>
+</html>
